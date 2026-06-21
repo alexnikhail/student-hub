@@ -10,6 +10,7 @@ export default function DashboardPage() {
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     const checkUser = async () => {
@@ -26,28 +27,32 @@ export default function DashboardPage() {
   }, [router]);
 
   useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
+  const handleResize = () => {
+    setIsMobile(window.innerWidth < 768);
+  };
 
-    handleResize();
+  handleResize();
+  setMounted(true);
 
-    window.addEventListener(
+  window.addEventListener(
+    "resize",
+    handleResize
+  );
+
+  return () =>
+    window.removeEventListener(
       "resize",
       handleResize
     );
-
-    return () =>
-      window.removeEventListener(
-        "resize",
-        handleResize
-      );
-  }, []);
+}, []);
 
   const handleLogout = async () => {
     await supabase.auth.signOut();
     router.push("/login");
   };
+  if (!mounted) {
+  return null;
+}
 
   return (
     <main
@@ -97,9 +102,9 @@ export default function DashboardPage() {
           backgroundColor: "#111",
           display: "flex",
           flexDirection: "column",
-          transition: isMobile
-          ? "left 0.3s ease"
-          : "none",
+          transition: menuOpen
+            ? "left 0.3s ease"
+            : "none",
           zIndex: 1000,
         }}
       >
