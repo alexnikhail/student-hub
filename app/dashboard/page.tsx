@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { supabase } from "@/lib/supabase";
 import Link from "next/link";
+import { supabase } from "@/lib/supabase";
 
 export default function DashboardPage() {
   const router = useRouter();
@@ -11,6 +11,78 @@ export default function DashboardPage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [mounted, setMounted] = useState(false);
+
+  const [stats, setStats] = useState({
+    totalSubjects: 0,
+    aboveTarget: 0,
+    belowTarget: 0,
+  });
+
+  const loadStats = async () => {
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    if (!user) return;
+
+    const { data, error } = await supabase
+      .from("subjects")
+      .select("*")
+      .eq("user_id", user.id);
+
+    if (error || !data) {
+      console.error(error);
+      return;
+    }
+
+    const validSubjects = data.filter(
+      (subject) => subject.name && subject.name.trim() !== ""
+    );
+
+    const totalSubjects = validSubjects.length;
+
+    let totalAttendedClasses = 0;
+    let totalConductedClasses = 0;
+    let aboveTarget = 0;
+    let belowTarget = 0;
+
+    validSubjects.forEach((subject) => {
+  const attendance =
+    subject.total_classes === 0
+      ? 0
+      : (subject.attended_classes /
+          subject.total_classes) *
+        100;
+
+  totalAttendedClasses +=
+    subject.attended_classes;
+
+  totalConductedClasses +=
+    subject.total_classes;
+
+  if (
+    attendance >=
+    subject.target_percentage
+  ) {
+    aboveTarget++;
+  } else {
+    belowTarget++;
+  }
+});
+
+    const overallAttendance =
+  totalConductedClasses > 0
+    ? (totalAttendedClasses /
+        totalConductedClasses) *
+      100
+    : 0;
+
+setStats({
+  totalSubjects,
+  aboveTarget,
+  belowTarget,
+});
+  };
 
   useEffect(() => {
     const checkUser = async () => {
@@ -20,39 +92,38 @@ export default function DashboardPage() {
 
       if (!session) {
         router.push("/login");
+        return;
       }
+
+      await loadStats();
     };
 
     checkUser();
   }, [router]);
 
   useEffect(() => {
-  const handleResize = () => {
-    setIsMobile(window.innerWidth < 768);
-  };
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
 
-  handleResize();
-  setMounted(true);
+    handleResize();
+    setMounted(true);
 
-  window.addEventListener(
-    "resize",
-    handleResize
-  );
+    window.addEventListener("resize", handleResize);
 
-  return () =>
-    window.removeEventListener(
-      "resize",
-      handleResize
-    );
-}, []);
+    return () =>
+      window.removeEventListener(
+        "resize",
+        handleResize
+      );
+  }, []);
 
   const handleLogout = async () => {
     await supabase.auth.signOut();
     router.push("/login");
   };
-  if (!mounted) {
-  return null;
-}
+
+  if (!mounted) return null;
 
   return (
     <main
@@ -64,9 +135,7 @@ export default function DashboardPage() {
     >
       {isMobile && (
         <button
-          onClick={() =>
-            setMenuOpen(!menuOpen)
-          }
+          onClick={() => setMenuOpen(!menuOpen)}
           style={{
             position: "fixed",
             top: "15px",
@@ -74,8 +143,8 @@ export default function DashboardPage() {
             zIndex: 1001,
             backgroundColor: "#111",
             color: "white",
-            border: "1px solid #444",
-            borderRadius: "8px",
+            border: "1px solid #333",
+            borderRadius: "10px",
             padding: "10px 14px",
             cursor: "pointer",
           }}
@@ -86,9 +155,7 @@ export default function DashboardPage() {
 
       <aside
         style={{
-          position: isMobile
-            ? "fixed"
-            : "relative",
+          position: isMobile ? "fixed" : "relative",
           left: isMobile
             ? menuOpen
               ? "0"
@@ -97,22 +164,16 @@ export default function DashboardPage() {
           top: 0,
           width: "250px",
           height: "100vh",
-          borderRight: "1px solid #444",
-          padding: "20px",
           backgroundColor: "#111",
+          borderRight: "1px solid #333",
+          padding: "20px",
           display: "flex",
           flexDirection: "column",
-          transition: menuOpen
-            ? "left 0.3s ease"
-            : "none",
+          transition: "left 0.3s ease",
           zIndex: 1000,
         }}
       >
-        <h2
-          style={{
-            marginBottom: "30px",
-          }}
-        >
+        <h2 style={{ marginBottom: "30px" }}>
           Student Hub
         </h2>
 
@@ -126,7 +187,7 @@ export default function DashboardPage() {
           <Link
             href="/attendance"
             onClick={() =>
-              setMenuOpen(false)
+              isMobile && setMenuOpen(false)
             }
             style={{
               color: "white",
@@ -139,14 +200,14 @@ export default function DashboardPage() {
           <Link
             href="/subject-attendance"
             onClick={() =>
-              setMenuOpen(false)
+              isMobile && setMenuOpen(false)
             }
             style={{
               color: "white",
               textDecoration: "none",
             }}
           >
-            Subject Wise Attendance
+            Subject Attendance
           </Link>
         </nav>
 
@@ -157,7 +218,7 @@ export default function DashboardPage() {
             padding: "10px",
             backgroundColor: "#222",
             color: "white",
-            border: "1px solid #555",
+            border: "1px solid #444",
             borderRadius: "8px",
             cursor: "pointer",
           }}
@@ -170,82 +231,113 @@ export default function DashboardPage() {
         style={{
           flex: 1,
           padding: isMobile
-            ? "80px 20px 20px"
+            ? "80px 20px"
             : "50px",
         }}
       >
         <h1
           style={{
-            fontSize: isMobile
-              ? "28px"
-              : "36px",
-            marginBottom: "20px",
+            fontSize: isMobile ? "30px" : "42px",
+            marginBottom: "30px",
           }}
         >
-          Welcome to Student Hub
+          Dashboard
         </h1>
-
-        <p
-          style={{
-            color: "#aaa",
-            maxWidth: "700px",
-            lineHeight: "1.8",
-          }}
-        >
-          I built Student Hub because I
-          found myself repeatedly
-          calculating attendance
-          percentages, safe bunks, and
-          recovery requirements
-          throughout the semester.
-        </p>
-
-        <p
-          style={{
-            color: "#aaa",
-            maxWidth: "700px",
-            lineHeight: "1.8",
-            marginTop: "20px",
-          }}
-        >
-          Student Hub is designed for
-          college students who want a
-          simple and reliable way to
-          track attendance and
-          understand where they stand
-          academically without having
-          to manually perform
-          calculations.
-        </p>
 
         <div
           style={{
-            marginTop: "40px",
-            padding: "20px",
-            border: "1px solid #444",
-            borderRadius: "12px",
-            maxWidth: "700px",
+            backgroundColor: "#111",
+            border: "1px solid #333",
+            borderRadius: "20px",
+            padding: "25px",
+            marginBottom: "30px",
           }}
         >
-          <h2>Current Features</h2>
-
-          <ul
+          <h2
             style={{
-              marginTop: "15px",
-              lineHeight: "2",
+              marginBottom: "20px",
             }}
           >
-            <li>
-              Attendance Predictor
-            </li>
-            <li>
-              Subject Wise Attendance
-              Tracker
-            </li>
-          </ul>
+            Attendance Overview
+          </h2>
+
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: isMobile
+                ? "1fr"
+                : "repeat(3, 1fr)",
+              gap: "15px",
+            }}
+          >
+            <div
+              style={{
+                padding: "20px",
+                border: "1px solid #333",
+                borderRadius: "14px",
+              }}
+            >
+              <p style={{ color: "#888" }}>
+                Subjects
+              </p>
+              <h2>{stats.totalSubjects}</h2>
+            </div>
+
+            
+
+            <div
+              style={{
+                padding: "20px",
+                border: "1px solid #14532d",
+                borderRadius: "14px",
+              }}
+            >
+              <p style={{ color: "#4ade80" }}>
+                Above Target
+              </p>
+              <h2>{stats.aboveTarget}</h2>
+            </div>
+
+            <div
+              style={{
+                padding: "20px",
+                border: "1px solid #7f1d1d",
+                borderRadius: "14px",
+              }}
+            >
+              <p style={{ color: "#f87171" }}>
+                Below Target
+              </p>
+              <h2>{stats.belowTarget}</h2>
+            </div>
+          </div>
+        </div>
+
+        <div
+          style={{
+            backgroundColor: "#111",
+            border: "1px solid #333",
+            borderRadius: "20px",
+            padding: "25px",
+          }}
+        >
+          <h2>About</h2>
+
+          <p
+            style={{
+              color: "#aaa",
+              lineHeight: "1.8",
+              marginTop: "15px",
+            }}
+          >
+            Student Hub helps students track
+            attendance, predict safe bunks,
+            calculate recovery requirements and
+            stay above attendance targets
+            throughout the semester.
+          </p>
         </div>
       </section>
     </main>
   );
 }
-
