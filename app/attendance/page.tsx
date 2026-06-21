@@ -1,6 +1,4 @@
 "use client";
-"use client";
-
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
@@ -117,7 +115,7 @@ useEffect(() => {
 
       <input
         type="number"
-        value={attended}
+        value={attended|| ""}
         onChange={(e) => setAttended(Number(e.target.value))}
         placeholder="How many classes have you attended?"
         style={{
@@ -144,7 +142,7 @@ useEffect(() => {
 
       <input
         type="number"
-        value={conducted}
+        value={conducted|| ""}
         onChange={(e) => setConducted(Number(e.target.value))}
         placeholder="Total classes conducted so far"
         style={{

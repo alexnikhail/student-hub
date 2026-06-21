@@ -26,7 +26,11 @@ export default function LoginPage() {
     checkSession();
   }, [router]);
 
-  const handleLogin = async () => {
+  const handleLogin = async (
+    e: React.FormEvent<HTMLFormElement>
+  ) => {
+    e.preventDefault();
+
     try {
       setLoading(true);
 
@@ -67,9 +71,6 @@ export default function LoginPage() {
           border: "1px solid #333",
           borderRadius: "12px",
           backgroundColor: "#111",
-          display: "flex",
-          flexDirection: "column",
-          gap: "12px",
         }}
       >
         <h1
@@ -85,58 +86,80 @@ export default function LoginPage() {
           style={{
             textAlign: "center",
             color: "#aaa",
-            marginBottom: "15px",
+            marginBottom: "20px",
           }}
         >
           Sign in to your account
         </p>
 
-        <input
-          type="email"
-          placeholder="Email Address"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
+        <form
+          onSubmit={handleLogin}
           style={{
-            padding: "12px",
-            borderRadius: "8px",
-            border: "1px solid #444",
-            backgroundColor: "#222",
-            color: "white",
-          }}
-        />
-
-        <input
-          type="password"
-          placeholder="Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          style={{
-            padding: "12px",
-            borderRadius: "8px",
-            border: "1px solid #444",
-            backgroundColor: "#222",
-            color: "white",
-          }}
-        />
-
-        <button
-          onClick={handleLogin}
-          disabled={loading}
-          style={{
-            padding: "12px",
-            borderRadius: "8px",
-            border: "none",
-            cursor: "pointer",
+            display: "flex",
+            flexDirection: "column",
+            gap: "12px",
           }}
         >
-          {loading ? "Logging In..." : "Login"}
-        </button>
+          <input
+            type="email"
+            placeholder="Email Address"
+            value={email}
+            onChange={(e) =>
+              setEmail(e.target.value)
+            }
+            required
+            style={{
+              padding: "12px",
+              borderRadius: "8px",
+              border: "1px solid #444",
+              backgroundColor: "#222",
+              color: "white",
+            }}
+          />
+
+          <input
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) =>
+              setPassword(e.target.value)
+            }
+            required
+            style={{
+              padding: "12px",
+              borderRadius: "8px",
+              border: "1px solid #444",
+              backgroundColor: "#222",
+              color: "white",
+            }}
+          />
+
+          <button
+            type="submit"
+            disabled={loading}
+            style={{
+              padding: "12px",
+              borderRadius: "8px",
+              border: "none",
+              cursor: loading
+                ? "not-allowed"
+                : "pointer",
+              backgroundColor: "#2563eb",
+              color: "white",
+              fontWeight: "bold",
+            }}
+          >
+            {loading
+              ? "Logging In..."
+              : "Login"}
+          </button>
+        </form>
 
         <p
           style={{
             textAlign: "center",
             color: "#aaa",
-            marginTop: "10px",
+            marginTop: "15px",
           }}
         >
           Don't have an account?{" "}
@@ -154,4 +177,3 @@ export default function LoginPage() {
     </main>
   );
 }
-

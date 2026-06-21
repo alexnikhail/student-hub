@@ -1,12 +1,15 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import Link from "next/link";
 
 export default function DashboardPage() {
   const router = useRouter();
+
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
     const checkUser = async () => {
@@ -22,6 +25,25 @@ export default function DashboardPage() {
     checkUser();
   }, [router]);
 
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+
+    handleResize();
+
+    window.addEventListener(
+      "resize",
+      handleResize
+    );
+
+    return () =>
+      window.removeEventListener(
+        "resize",
+        handleResize
+      );
+  }, []);
+
   const handleLogout = async () => {
     await supabase.auth.signOut();
     router.push("/login");
@@ -35,15 +57,50 @@ export default function DashboardPage() {
         backgroundColor: "#0a0a0a",
       }}
     >
-      {/* Sidebar */}
+      {isMobile && (
+        <button
+          onClick={() =>
+            setMenuOpen(!menuOpen)
+          }
+          style={{
+            position: "fixed",
+            top: "15px",
+            left: "15px",
+            zIndex: 1001,
+            backgroundColor: "#111",
+            color: "white",
+            border: "1px solid #444",
+            borderRadius: "8px",
+            padding: "10px 14px",
+            cursor: "pointer",
+          }}
+        >
+          ☰
+        </button>
+      )}
+
       <aside
         style={{
+          position: isMobile
+            ? "fixed"
+            : "relative",
+          left: isMobile
+            ? menuOpen
+              ? "0"
+              : "-250px"
+            : "0",
+          top: 0,
           width: "250px",
+          height: "100vh",
           borderRight: "1px solid #444",
           padding: "20px",
           backgroundColor: "#111",
           display: "flex",
           flexDirection: "column",
+          transition: isMobile
+          ? "left 0.3s ease"
+          : "none",
+          zIndex: 1000,
         }}
       >
         <h2
@@ -63,6 +120,9 @@ export default function DashboardPage() {
         >
           <Link
             href="/attendance"
+            onClick={() =>
+              setMenuOpen(false)
+            }
             style={{
               color: "white",
               textDecoration: "none",
@@ -73,6 +133,9 @@ export default function DashboardPage() {
 
           <Link
             href="/subject-attendance"
+            onClick={() =>
+              setMenuOpen(false)
+            }
             style={{
               color: "white",
               textDecoration: "none",
@@ -98,16 +161,19 @@ export default function DashboardPage() {
         </button>
       </aside>
 
-      {/* Main Content */}
       <section
         style={{
           flex: 1,
-          padding: "50px",
+          padding: isMobile
+            ? "80px 20px 20px"
+            : "50px",
         }}
       >
         <h1
           style={{
-            fontSize: "36px",
+            fontSize: isMobile
+              ? "28px"
+              : "36px",
             marginBottom: "20px",
           }}
         >
@@ -121,9 +187,12 @@ export default function DashboardPage() {
             lineHeight: "1.8",
           }}
         >
-          I built Student Hub because I found myself repeatedly
-          calculating attendance percentages, safe bunks, and
-          recovery requirements throughout the semester.
+          I built Student Hub because I
+          found myself repeatedly
+          calculating attendance
+          percentages, safe bunks, and
+          recovery requirements
+          throughout the semester.
         </p>
 
         <p
@@ -134,10 +203,14 @@ export default function DashboardPage() {
             marginTop: "20px",
           }}
         >
-          Student Hub is designed for college students who want a
-          simple and reliable way to track attendance and understand
-          where they stand academically without having to manually
-          perform calculations.
+          Student Hub is designed for
+          college students who want a
+          simple and reliable way to
+          track attendance and
+          understand where they stand
+          academically without having
+          to manually perform
+          calculations.
         </p>
 
         <div
@@ -157,8 +230,13 @@ export default function DashboardPage() {
               lineHeight: "2",
             }}
           >
-            <li>Attendance Predictor</li>
-            <li>Subject Wise Attendance Tracker</li>
+            <li>
+              Attendance Predictor
+            </li>
+            <li>
+              Subject Wise Attendance
+              Tracker
+            </li>
           </ul>
         </div>
       </section>
