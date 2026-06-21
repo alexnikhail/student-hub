@@ -1,0 +1,168 @@
+"use client";
+
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { supabase } from "@/lib/supabase";
+import Link from "next/link";
+
+export default function DashboardPage() {
+  const router = useRouter();
+
+  useEffect(() => {
+    const checkUser = async () => {
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
+
+      if (!session) {
+        router.push("/login");
+      }
+    };
+
+    checkUser();
+  }, [router]);
+
+  const handleLogout = async () => {
+    await supabase.auth.signOut();
+    router.push("/login");
+  };
+
+  return (
+    <main
+      style={{
+        display: "flex",
+        minHeight: "100vh",
+        backgroundColor: "#0a0a0a",
+      }}
+    >
+      {/* Sidebar */}
+      <aside
+        style={{
+          width: "250px",
+          borderRight: "1px solid #444",
+          padding: "20px",
+          backgroundColor: "#111",
+          display: "flex",
+          flexDirection: "column",
+        }}
+      >
+        <h2
+          style={{
+            marginBottom: "30px",
+          }}
+        >
+          Student Hub
+        </h2>
+
+        <nav
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: "15px",
+          }}
+        >
+          <Link
+            href="/attendance"
+            style={{
+              color: "white",
+              textDecoration: "none",
+            }}
+          >
+            Attendance Predictor
+          </Link>
+
+          <Link
+            href="/subject-attendance"
+            style={{
+              color: "white",
+              textDecoration: "none",
+            }}
+          >
+            Subject Wise Attendance
+          </Link>
+        </nav>
+
+        <button
+          onClick={handleLogout}
+          style={{
+            marginTop: "30px",
+            padding: "10px",
+            backgroundColor: "#222",
+            color: "white",
+            border: "1px solid #555",
+            borderRadius: "8px",
+            cursor: "pointer",
+          }}
+        >
+          Logout
+        </button>
+      </aside>
+
+      {/* Main Content */}
+      <section
+        style={{
+          flex: 1,
+          padding: "50px",
+        }}
+      >
+        <h1
+          style={{
+            fontSize: "36px",
+            marginBottom: "20px",
+          }}
+        >
+          Welcome to Student Hub
+        </h1>
+
+        <p
+          style={{
+            color: "#aaa",
+            maxWidth: "700px",
+            lineHeight: "1.8",
+          }}
+        >
+          I built Student Hub because I found myself repeatedly
+          calculating attendance percentages, safe bunks, and
+          recovery requirements throughout the semester.
+        </p>
+
+        <p
+          style={{
+            color: "#aaa",
+            maxWidth: "700px",
+            lineHeight: "1.8",
+            marginTop: "20px",
+          }}
+        >
+          Student Hub is designed for college students who want a
+          simple and reliable way to track attendance and understand
+          where they stand academically without having to manually
+          perform calculations.
+        </p>
+
+        <div
+          style={{
+            marginTop: "40px",
+            padding: "20px",
+            border: "1px solid #444",
+            borderRadius: "12px",
+            maxWidth: "700px",
+          }}
+        >
+          <h2>Current Features</h2>
+
+          <ul
+            style={{
+              marginTop: "15px",
+              lineHeight: "2",
+            }}
+          >
+            <li>Attendance Predictor</li>
+            <li>Subject Wise Attendance Tracker</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  );
+}
+
