@@ -65,34 +65,37 @@ export default function SignupPage() {
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
+        color:"white",
         backgroundColor: "#0a0a0a",
       }}
     >
       <div
-        style={{
-          width: "400px",
-          padding: "30px",
-          border: "1px solid #333",
-          borderRadius: "12px",
-          backgroundColor: "#111",
-        }}
-      >
+  style={{
+    width: "400px",
+    padding: "30px",
+    border: "1px solid #333",
+    borderRadius: "12px",
+    backgroundColor: "#111",
+    color: "white",
+  }}
+>
         <h1
           style={{
             textAlign: "center",
             marginBottom: "5px",
+            color:"white",
           }}
         >
           Student Hub
         </h1>
 
         <p
-          style={{
-            textAlign: "center",
-            color: "#aaa",
-            marginBottom: "20px",
-          }}
-        >
+  style={{
+    textAlign: "center",
+    color: "#e5e7eb",
+    marginBottom: "20px",
+  }}
+>
           Create your account
         </p>
 

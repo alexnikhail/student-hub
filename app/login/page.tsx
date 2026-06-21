@@ -58,6 +58,7 @@ export default function LoginPage() {
     <main
       style={{
         minHeight: "100vh",
+        color: "white",
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
@@ -74,21 +75,22 @@ export default function LoginPage() {
         }}
       >
         <h1
-          style={{
-            textAlign: "center",
-            marginBottom: "5px",
-          }}
-        >
-          Student Hub
-        </h1>
+  style={{
+    textAlign: "center",
+    marginBottom: "5px",
+    color: "white",
+  }}
+>
+  Student Hub
+</h1>
 
         <p
-          style={{
-            textAlign: "center",
-            color: "#aaa",
-            marginBottom: "20px",
-          }}
-        >
+  style={{
+    textAlign: "center",
+    color: "#e5e7eb",
+    marginBottom: "20px",
+  }}
+>
           Sign in to your account
         </p>
 
