@@ -62,7 +62,7 @@ useEffect(() => {
     return extraClasses;
   };
   
-
+return(
 <main
   style={{
     minHeight: "100vh",
@@ -312,5 +312,6 @@ useEffect(() => {
         </div>
       </div>
     </main>
+    )
   ;
 }   

@@ -127,12 +127,13 @@ setStats({
 
   return (
     <main
-      style={{
-        display: "flex",
-        minHeight: "100vh",
-        backgroundColor: "#0a0a0a",
-      }}
-    >
+  style={{
+    display: "flex",
+    minHeight: "100vh",
+    backgroundColor: "#0a0a0a",
+    color: "white",
+  }}
+>
       {isMobile && (
         <button
           onClick={() => setMenuOpen(!menuOpen)}
@@ -173,9 +174,14 @@ setStats({
           zIndex: 1000,
         }}
       >
-        <h2 style={{ marginBottom: "30px" }}>
-          Student Hub
-        </h2>
+        <h2
+  style={{
+    marginBottom: "30px",
+    color: "white",
+  }}
+>
+  Student Hub
+</h2>
 
         <nav
   style={{
@@ -245,11 +251,12 @@ setStats({
         }}
       >
         <h1
-          style={{
-            fontSize: isMobile ? "30px" : "42px",
-            marginBottom: "30px",
-          }}
-        >
+  style={{
+    fontSize: isMobile ? "30px" : "42px",
+    marginBottom: "30px",
+    color: "white",
+  }}
+>
           Dashboard
         </h1>
 
@@ -263,10 +270,11 @@ setStats({
           }}
         >
           <h2
-            style={{
-              marginBottom: "20px",
-            }}
-          >
+  style={{
+    marginBottom: "20px",
+    color: "white",
+  }}
+>
             Attendance Overview
           </h2>
 
@@ -330,7 +338,9 @@ setStats({
             padding: "25px",
           }}
         >
-          <h2>Why we even made this</h2>
+          <h2 style={{ color: "white" }}>
+  Why we even made this
+</h2>
 
           <p
             style={{
