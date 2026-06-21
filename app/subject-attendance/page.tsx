@@ -322,50 +322,59 @@ console.log("Current User:", user);
             <label>Subject Name</label>
 
             <input
-              style={inputStyle}
-              type="text"
-              value={subject.name}
-              placeholder="Enter Subject Name"
-              onChange={(e) =>
-                updateSubject(
-                  index,
-                  "name",
-                  e.target.value
-                )
-              }
-            />
+  style={inputStyle}
+  type="text"
+  value={subject.name}
+  placeholder="Enter Subject Name"
+  onChange={(e) =>
+    updateSubject(
+      index,
+      "name",
+      e.target.value.replace(
+        /[^a-zA-Z\s]/g,
+        ""
+      )
+    )
+  }
+/>
 
             <label>Classes Attended</label>
 
             <input
-              style={inputStyle}
-              type="number"
-              placeholder="e.g. 32"
-              value={subject.attended||""}
-              onChange={(e) =>
-                updateSubject(
-                  index,
-                  "attended",
-                  Number(e.target.value)
-                )
-              }
-            />
+  style={inputStyle}
+  type="text"
+  inputMode="numeric"
+  placeholder="e.g. 32"
+  value={subject.attended || ""}
+  onChange={(e) =>
+    updateSubject(
+      index,
+      "attended",
+      Number(
+        e.target.value.replace(/\D/g, "")
+      )
+    )
+  }
+/>
 
             <label>Total Classes Conducted</label>
 
             <input
-              style={inputStyle}
-              type="number"
-              placeholder="e.g. 40"
-              value={subject.conducted|| ""}
-              onChange={(e) =>
-                updateSubject(
-                  index,
-                  "conducted",
-                  Number(e.target.value)
-                )
-              }
-            />
+  style={inputStyle}
+  type="text"
+  inputMode="numeric"
+  placeholder="e.g. 40"
+  value={subject.conducted || ""}
+  onChange={(e) =>
+    updateSubject(
+      index,
+      "conducted",
+      Number(
+        e.target.value.replace(/\D/g, "")
+      )
+    )
+  }
+/>
 
             <div
   style={{
@@ -384,14 +393,14 @@ console.log("Current User:", user);
   </label>
 
   <select
-    value={subject.target}
-    onChange={(e) =>
-      updateSubject(
-        index,
-        "target",
-        Number(e.target.value)
-      )
-    }
+  value={subject.target}
+  onChange={(e) =>
+    updateSubject(
+      index,
+      "target",
+      Number(e.target.value)
+    )
+  }
     style={{
       width: "180px",
       padding: "10px",

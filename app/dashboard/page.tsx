@@ -321,7 +321,7 @@ setStats({
             padding: "25px",
           }}
         >
-          <h2>About</h2>
+          <h2>Why we even made this</h2>
 
           <p
             style={{
@@ -330,11 +330,18 @@ setStats({
               marginTop: "15px",
             }}
           >
-            Student Hub helps students track
-            attendance, predict safe bunks,
-            calculate recovery requirements and
-            stay above attendance targets
-            throughout the semester.
+            To be honest, I know for a fact that everyone bunks 
+            classes and then struggles to figure out if they have 
+            enough attendance. I know this because I'm a victim 
+            of it myself.
+            So, I made this for people like me who want to know 
+            whether they can skip classes without getting into 
+            serious trouble.
+            I hope you guys enjoy using my first project. 
+            This is only Version 1.0,
+            and it'll be free to access for a while.
+            Or not... (would love donations :) )
+
           </p>
         </div>
       </section>
