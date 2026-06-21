@@ -63,15 +63,16 @@ useEffect(() => {
   };
   
 
-  return (
-    <main
-      style={{
-        minHeight: "100vh",
-        padding: "40px",
-        maxWidth: "700px",
-        margin: "0 auto",
-      }}
-    >
+<main
+  style={{
+    minHeight: "100vh",
+    padding: "40px",
+    maxWidth: "700px",
+    margin: "0 auto",
+    backgroundColor: "#0a0a0a",
+    color: "white",
+  }}
+>
         <Link
   href="/dashboard"
   style={{
@@ -311,5 +312,5 @@ useEffect(() => {
         </div>
       </div>
     </main>
-  );
+  ;
 }   

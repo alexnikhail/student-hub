@@ -178,38 +178,47 @@ setStats({
         </h2>
 
         <nav
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            gap: "15px",
-          }}
-        >
-          <Link
-            href="/attendance"
-            onClick={() =>
-              isMobile && setMenuOpen(false)
-            }
-            style={{
-              color: "white",
-              textDecoration: "none",
-            }}
-          >
-            Attendance Predictor
-          </Link>
+  style={{
+    display: "flex",
+    flexDirection: "column",
+  }}
+>
+  <Link
+    href="/attendance"
+    onClick={() =>
+      isMobile && setMenuOpen(false)
+    }
+    style={{
+      color: "white",
+      textDecoration: "none",
+      padding: "12px 0",
+    }}
+  >
+    Attendance Predictor
+  </Link>
 
-          <Link
-            href="/subject-attendance"
-            onClick={() =>
-              isMobile && setMenuOpen(false)
-            }
-            style={{
-              color: "white",
-              textDecoration: "none",
-            }}
-          >
-            Subject Attendance
-          </Link>
-        </nav>
+  <div
+    style={{
+      height: "1px",
+      backgroundColor: "#333",
+      margin: "8px 0",
+    }}
+  />
+
+  <Link
+    href="/subject-attendance"
+    onClick={() =>
+      isMobile && setMenuOpen(false)
+    }
+    style={{
+      color: "white",
+      textDecoration: "none",
+      padding: "12px 0",
+    }}
+  >
+    Subject Attendance
+  </Link>
+</nav>
 
         <button
           onClick={handleLogout}
